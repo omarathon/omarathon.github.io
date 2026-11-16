@@ -14,8 +14,7 @@ bullets:
   - "Explored collaborative and competitive behaviours with variable communication and density."
   - "Revealed novel group dynamics such as 'leaky' collaboration and competition-induced cooperation."
   - "Scaled training on the university's HPC using Slurm."
-  - "Presented at ICUR '22."
-  - "Awarded 85% for the thesis (top 2% / 250 in cohort)."
+  - "Presented at ICUR '22 and awarded 85% for the thesis (top 2% / 250 in cohort)."
 links:
   - label: "View Code"
     url: "https://github.com/omarathon/rl-multi-agent-car-parking"

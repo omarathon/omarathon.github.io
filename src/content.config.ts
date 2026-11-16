@@ -57,7 +57,13 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     bullets: z.array(z.string()).optional(),
     links: z
-      .array(z.object({ label: z.string(), url: z.string() }))
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          primary: z.boolean().default(false),
+        })
+      )
       .default([]),
     image: z.string().optional(),
     order: z.number().default(0),

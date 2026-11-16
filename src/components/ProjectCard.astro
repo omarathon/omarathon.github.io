@@ -69,7 +69,11 @@ const { title, description, bullets, tags, links, image, active } =
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="border-border text-accent hover:border-accent rounded border px-2 py-1"
+            class={
+              link.primary
+                ? "bg-accent text-background hover:bg-accent/90 hover:text-background! rounded border border-transparent px-2 py-1"
+                : "border-border text-accent hover:border-accent rounded border px-2 py-1"
+            }
           >
             {link.label}
             <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
