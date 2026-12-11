@@ -2,77 +2,62 @@
 ---
 
 <div
-  id="loading-cup"
+  id="loading-indicator"
   class="bg-background fixed inset-0 z-[60] opacity-0"
   transition:persist
-  transition:name="loading-cup"
+  transition:name="loading-indicator"
   hidden
 >
-  <div class="flex size-full flex-col items-center justify-center">
+  <div class="flex size-full items-center justify-center">
     <svg
+      id="loading-spinner"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="text-accent size-16"
+      class="text-accent size-8"
     >
-      <defs>
-        <clipPath id="cup-clip">
-          <path d="M4.5 7h11v7a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4V7z" />
-        </clipPath>
-      </defs>
-
-      <rect
-        id="cup-liquid"
-        x="4.5"
-        y="7"
-        width="11"
-        height="11"
-        fill="currentColor"
-        stroke="none"
-        clip-path="url(#cup-clip)"
-        style="clip-path: url(#cup-clip); transform-origin: 10px 18px;"
+      <circle
+        cx="12"
+        cy="12"
+        r="9.5"
+        stroke="currentColor"
+        stroke-width="2"
+        opacity="0.2"
       />
-
-      <path d="M4.5 7h11v7a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4V7z" />
-      <path d="M15.5 9.5h1.5a2 2 0 0 1 0 4h-1.5" />
-      <path d="M8 2.5c0 .8.8.8.8 1.6S8 5.7 8 6.5" />
-      <path d="M11.5 2.5c0 .8.8.8.8 1.6s-.8 1.6-.8 2.4" />
+      <path
+        d="M21.5 12a9.5 9.5 0 0 0-9.5-9.5"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
     </svg>
-    <p
-      id="loading-cup-message"
-      class="mt-3 text-sm opacity-0 transition-opacity duration-500"
-    >
-      Warming up a cold cache, hang tight...
-    </p>
   </div>
 </div>
+
+<style>
+  #loading-spinner {
+    animation: loading-spin 0.8s linear infinite;
+  }
+
+  @keyframes loading-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
 
 <script is:inline>
   (function () {
     // Guard against re-registering listeners: this script tag isn't
     // transition:persist, so it re-executes on every soft navigation.
     // Without this guard, listeners would stack up across navigations.
-    if (window.__loadingCupInit) return;
-    window.__loadingCupInit = true;
+    if (window.__loadingIndicatorInit) return;
+    window.__loadingIndicatorInit = true;
 
     let fadeOutTimer;
-    let messageTimer;
 
     function els() {
-      const wrap = document.getElementById("loading-cup");
-      const liquid = document.getElementById("cup-liquid");
-      const message = document.getElementById("loading-cup-message");
-      return wrap && liquid && message ? { wrap, liquid, message } : null;
-    }
-
-    function setFill(el, fraction, durationMs) {
-      // fraction: 0 = empty, 1 = full. The liquid rect is scaled vertically
-      // from its bottom edge to simulate rising coffee.
-      el.style.transition = `transform ${durationMs}ms cubic-bezier(0.1, 0.7, 0.3, 1)`;
-      el.style.transform = `scaleY(${fraction})`;
+      const wrap = document.getElementById("loading-indicator");
+      return wrap ? { wrap } : null;
     }
 
     function onFadeOutEnd(event) {
@@ -81,8 +66,6 @@
       const e = els();
       if (e && e.wrap.style.opacity === "0") {
         e.wrap.hidden = true;
-        e.liquid.style.transition = "none";
-        e.liquid.style.transform = "scaleY(0)";
       }
     }
 
@@ -90,7 +73,6 @@
       const e = els();
       if (!e) return;
       clearTimeout(fadeOutTimer);
-      clearTimeout(messageTimer);
       e.wrap.removeEventListener("transitionend", onFadeOutEnd);
       e.wrap.hidden = false;
       e.wrap.style.transition = "none";
@@ -99,24 +81,11 @@
       void e.wrap.offsetWidth;
       e.wrap.style.transition = "opacity 120ms ease-out";
       e.wrap.style.opacity = "1";
-      e.liquid.style.transition = "none";
-      e.liquid.style.transform = "scaleY(0)";
-      void e.liquid.offsetWidth;
-      setFill(e.liquid, 0.8, 4000);
-      e.message.style.opacity = "0";
-      // Only show the reassurance message if loading is taking a while;
-      // most navigations finish well before this and never see it.
-      messageTimer = setTimeout(() => {
-        e.message.style.opacity = "0.7";
-      }, 2000);
     }
 
     function finish() {
       const e = els();
       if (!e || e.wrap.hidden) return;
-      clearTimeout(messageTimer);
-      e.message.style.opacity = "0";
-      setFill(e.liquid, 1, 200);
       clearTimeout(fadeOutTimer);
       fadeOutTimer = setTimeout(() => {
         e.wrap.addEventListener("transitionend", onFadeOutEnd);
