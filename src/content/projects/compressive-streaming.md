@@ -2,7 +2,7 @@
 title: "Compressive Streaming for Geospatial Pipelines"
 description: "Research project on beating main-memory bandwidths for geospatial computation via cache-optimised in-memory data compression, implemented in C++ with AVX256."
 category: "cambridge"
-image: "/images/projects/mres-thesis.webp"
+image: "/images/projects/compressive-streaming.webp"
 featured: true
 featuredOrder: 1
 active: true
