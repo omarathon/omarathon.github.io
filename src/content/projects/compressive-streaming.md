@@ -1,13 +1,13 @@
 ---
 title: "Compressive Streaming for Geospatial Pipelines"
-description: "Research project on beating main-memory bandwidths for geospatial computation via cache-optimised in-memory data compression, implemented in C++ with AVX256."
+description: "Research project on beating main-memory bandwidths for geospatial computation via cache-optimised in-memory data compression, implemented in C++ with AVX2/SSE2."
 category: "cambridge"
 image: "/images/projects/compressive-streaming.webp"
 featured: true
 featuredOrder: 1
 active: true
 order: 1
-tags: ["C++", "Python", "Slurm", "GDAL", "AVX256"]
+tags: ["C++", "Python", "Slurm", "GDAL", "AVX2", "SSE2"]
 bullets:
   - "Accelerating geospatial computation by applying SIMD compression to keep data close to CPU caches, fusing compute into the decoding stage."
   - "Achieved up to 2.3x speedups over state-of-the-art on real workloads (e.g. NDVI)."
